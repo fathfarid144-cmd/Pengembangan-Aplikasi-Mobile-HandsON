@@ -6,5 +6,6 @@ include(
     "handson2-latihan",
     "handson2-solusi",
     "handson3-latihan",
-    "handson3-solusi"
+    "handson3-solusi",
+    "tugas-p2"
 )
