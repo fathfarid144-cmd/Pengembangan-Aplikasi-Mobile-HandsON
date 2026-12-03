@@ -1,69 +1,51 @@
 package com.itera.pam.p9
 
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Button
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Build
+import androidx.compose.material.icons.filled.Lock
+import androidx.compose.material.icons.filled.Notifications
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.dp
 import com.itera.pam.p9.latihan.Handson1Screen
 import com.itera.pam.p9.latihan.Handson2Screen
 import com.itera.pam.p9.latihan.Handson3Screen
-import com.itera.pam.p9.solusi.Handson1ScreenSolusi
-import com.itera.pam.p9.solusi.Handson2ScreenSolusi
-import com.itera.pam.p9.solusi.Handson3ScreenSolusi
+import com.itera.pam.p9.ui.LaporKampusMenuList
+import com.itera.pam.p9.ui.LaporKampusScreenShell
+import com.itera.pam.p9.ui.MenuItemData
 
-// Menu sederhana berbasis state (BUKAN Navigation Component — itu materi
-// Pertemuan 5) untuk berpindah antar layar latihan/solusi di hands-on ini.
-private enum class Screen(val label: String) {
-    Menu("Menu"),
-    Latihan1("Latihan 1 - Getar (expect/actual)"), Solusi1("Solusi 1"),
-    Latihan2("Latihan 2 - Permission Check"), Solusi2("Solusi 2"),
-    Latihan3("Latihan 3 - Koin DI"), Solusi3("Solusi 3"),
+private enum class Screen(val title: String, val subtitle: String) {
+    Menu("LaporKampus • P8", "Fitur Khusus Platform & DI"),
+    Latihan1("Latihan 1 • Getar Perangkat", "expect/actual Vibrate"),
+    Latihan2("Latihan 2 • Cek Izin Kamera", "Platform-Aware Permission"),
+    Latihan3("Latihan 3 • Koin DI", "Inject GreetingRepository"),
 }
 
 @Composable
 fun App() {
-    MaterialTheme {
-        var screen by remember { mutableStateOf(Screen.Menu) }
+    var screen by remember { mutableStateOf(Screen.Menu) }
 
-        Surface(modifier = Modifier.fillMaxSize()) {
-            Column(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .padding(16.dp)
-                    .verticalScroll(rememberScrollState())
-            ) {
-                if (screen != Screen.Menu) {
-                    Button(onClick = { screen = Screen.Menu }) { Text("< Kembali ke Menu") }
-                }
-                when (screen) {
-                    Screen.Menu -> {
-                        Text("Hands-on Pertemuan 9")
-                        Text("Platform Specific Code & Dependency Injection")
-                        Screen.entries.filter { it != Screen.Menu }.forEach { s ->
-                            Button(onClick = { screen = s }) { Text(s.label) }
-                        }
-                    }
-
-                    Screen.Latihan1 -> Handson1Screen()
-                    Screen.Solusi1 -> Handson1ScreenSolusi()
-                    Screen.Latihan2 -> Handson2Screen()
-                    Screen.Solusi2 -> Handson2ScreenSolusi()
-                    Screen.Latihan3 -> Handson3Screen()
-                    Screen.Solusi3 -> Handson3ScreenSolusi()
-                }
-            }
+    LaporKampusScreenShell(
+        title = screen.title,
+        subtitle = screen.subtitle,
+        canNavigateBack = screen != Screen.Menu,
+        onBack = { screen = Screen.Menu }
+    ) {
+        when (screen) {
+            Screen.Menu -> LaporKampusMenuList(
+                moduleTitle = "Pertemuan 8: Fitur Platform",
+                moduleSubtitle = "Getar perangkat, cek permission kamera via expect/actual, dan Dependency Injection Koin.",
+                items = listOf(
+                    MenuItemData("HANDS-ON 1", "Getar Perangkat (Vibrate)", "Memanggil expect/actual vibrate() per platform", Icons.Default.Notifications) { screen = Screen.Latihan1 },
+                    MenuItemData("HANDS-ON 2", "Permission Check Kamera", "Cek izin kamera asli di Android & stub di Desktop", Icons.Default.Lock) { screen = Screen.Latihan2 },
+                    MenuItemData("HANDS-ON 3", "Dependency Injection Koin", "Resolve GreetingRepository dengan koinInject", Icons.Default.Build) { screen = Screen.Latihan3 },
+                )
+            )
+            Screen.Latihan1 -> Handson1Screen()
+            Screen.Latihan2 -> Handson2Screen()
+            Screen.Latihan3 -> Handson3Screen()
         }
     }
 }

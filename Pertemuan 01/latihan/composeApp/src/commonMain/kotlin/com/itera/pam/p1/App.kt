@@ -1,69 +1,64 @@
 package com.itera.pam.p1
 
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Button
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Build
+import androidx.compose.material.icons.filled.CheckCircle
+import androidx.compose.material.icons.filled.Info
+import androidx.compose.material.icons.filled.Person
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.dp
 import com.itera.pam.p1.latihan.Handson1Screen
 import com.itera.pam.p1.latihan.Handson2Screen
 import com.itera.pam.p1.latihan.Handson3Screen
 import com.itera.pam.p1.solusi.Handson1ScreenSolusi
 import com.itera.pam.p1.solusi.Handson2ScreenSolusi
 import com.itera.pam.p1.solusi.Handson3ScreenSolusi
+import com.itera.pam.p1.ui.LaporKampusMenuList
+import com.itera.pam.p1.ui.LaporKampusScreenShell
+import com.itera.pam.p1.ui.MenuItemData
 
-// Menu sederhana berbasis state (BUKAN Navigation Component — itu materi
-// Pertemuan 5) untuk berpindah antar layar latihan/solusi di hands-on ini.
-private enum class Screen(val label: String) {
-    Menu("Menu"),
-    Latihan1("Latihan 1 - Expect/Actual"), Solusi1("Solusi 1"),
-    Latihan2("Latihan 2 - Counter"), Solusi2("Solusi 2"),
-    Latihan3("Latihan 3 - Profile Card"), Solusi3("Solusi 3"),
+private enum class Screen(val title: String, val subtitle: String) {
+    Menu("LaporKampus • P1", "Pengenalan KMP & Setup Environment"),
+    Latihan1("Latihan 1 • Expect/Actual", "Info Platform"),
+    Solusi1("Solusi 1 • Expect/Actual", "Referensi Solusi"),
+    Latihan2("Latihan 2 • Counter", "State & Recomposition"),
+    Solusi2("Solusi 2 • Counter", "Referensi Solusi"),
+    Latihan3("Latihan 3 • Profile Card", "Kartu Profil Mahasiswa"),
+    Solusi3("Solusi 3 • Profile Card", "Referensi Solusi"),
 }
 
 @Composable
 fun App() {
-    MaterialTheme {
-        var screen by remember { mutableStateOf(Screen.Menu) }
+    var screen by remember { mutableStateOf(Screen.Menu) }
 
-        Surface(modifier = Modifier.fillMaxSize()) {
-            Column(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .padding(16.dp)
-                    .verticalScroll(rememberScrollState())
-            ) {
-                if (screen != Screen.Menu) {
-                    Button(onClick = { screen = Screen.Menu }) { Text("< Kembali ke Menu") }
-                }
-                when (screen) {
-                    Screen.Menu -> {
-                        Text("Hands-on Pertemuan 1")
-                        Text("Introduction to Kotlin Multiplatform")
-                        Screen.entries.filter { it != Screen.Menu }.forEach { s ->
-                            Button(onClick = { screen = s }) { Text(s.label) }
-                        }
-                    }
-
-                    Screen.Latihan1 -> Handson1Screen()
-                    Screen.Solusi1 -> Handson1ScreenSolusi()
-                    Screen.Latihan2 -> Handson2Screen()
-                    Screen.Solusi2 -> Handson2ScreenSolusi()
-                    Screen.Latihan3 -> Handson3Screen()
-                    Screen.Solusi3 -> Handson3ScreenSolusi()
-                }
-            }
+    LaporKampusScreenShell(
+        title = screen.title,
+        subtitle = screen.subtitle,
+        canNavigateBack = screen != Screen.Menu,
+        onBack = { screen = Screen.Menu }
+    ) {
+        when (screen) {
+            Screen.Menu -> LaporKampusMenuList(
+                moduleTitle = "Pertemuan 1: Pengenalan KMP",
+                moduleSubtitle = "Expect/Actual platform, counter state dasar, dan kartu profil mahasiswa ITERA.",
+                items = listOf(
+                    MenuItemData("LATIHAN 1", "Expect/Actual — Info Platform", "Sapaan dinamis sesuai OS target", Icons.Default.Info) { screen = Screen.Latihan1 },
+                    MenuItemData("SOLUSI 1", "Referensi Solusi 1", "Pembanding implementasi Expect/Actual", Icons.Default.CheckCircle) { screen = Screen.Solusi1 },
+                    MenuItemData("LATIHAN 2", "State & Recomposition Counter", "Tombol tambah & kurang dengan remember", Icons.Default.Build) { screen = Screen.Latihan2 },
+                    MenuItemData("SOLUSI 2", "Referensi Solusi 2", "Pembanding implementasi Counter", Icons.Default.CheckCircle) { screen = Screen.Solusi2 },
+                    MenuItemData("LATIHAN 3", "Kartu Profil Mahasiswa", "Identitas pelapor & info platform", Icons.Default.Person) { screen = Screen.Latihan3 },
+                    MenuItemData("SOLUSI 3", "Referensi Solusi 3", "Pembanding implementasi Profile Card", Icons.Default.CheckCircle) { screen = Screen.Solusi3 },
+                )
+            )
+            Screen.Latihan1 -> Handson1Screen()
+            Screen.Solusi1 -> Handson1ScreenSolusi()
+            Screen.Latihan2 -> Handson2Screen()
+            Screen.Solusi2 -> Handson2ScreenSolusi()
+            Screen.Latihan3 -> Handson3Screen()
+            Screen.Solusi3 -> Handson3ScreenSolusi()
         }
     }
 }

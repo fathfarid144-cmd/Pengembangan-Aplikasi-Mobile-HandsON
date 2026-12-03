@@ -35,7 +35,7 @@ fun Handson1Screen(database: AppDatabase) {
 
     LaunchedEffect(Unit) {
         val nilaiLama = database.preferensiQueries.selectByKey(KEY_JUMLAH_DIBUKA)
-            .executeAsOneOrNull()?.prefValue?.toLongOrNull() ?: 0L
+            .executeAsOneOrNull()?.toLongOrNull() ?: 0L
         val nilaiBaru = nilaiLama + 1
         database.preferensiQueries.upsert(KEY_JUMLAH_DIBUKA, nilaiBaru.toString())
         jumlah = nilaiBaru

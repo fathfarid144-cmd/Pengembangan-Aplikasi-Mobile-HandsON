@@ -1,13 +1,16 @@
 package com.itera.pam.p6.latihan
 
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Button
+import androidx.compose.material3.Card
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -40,18 +43,23 @@ fun Handson3Screen() {
         holder.load()
     }
 
-    Column(modifier = Modifier.padding(16.dp)) {
+    Column(modifier = Modifier.fillMaxSize().padding(16.dp)) {
         when (val currentState = state) {
             is UiState.Loading -> {
                 CircularProgressIndicator()
             }
 
             is UiState.Success -> {
-                LazyColumn(modifier = Modifier.fillMaxWidth().height(400.dp)) {
+                LazyColumn(
+                    modifier = Modifier.fillMaxSize(),
+                    verticalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
                     items(currentState.users, key = { it.id }) { user ->
-                        Column(modifier = Modifier.padding(vertical = 8.dp)) {
-                            Text(text = user.name, fontWeight = FontWeight.Bold)
-                            Text(text = user.email, color = Color.Gray)
+                        Card(modifier = Modifier.fillMaxWidth()) {
+                            Column(modifier = Modifier.padding(12.dp)) {
+                                Text(text = user.name, fontWeight = FontWeight.Bold)
+                                Text(text = user.email, color = Color.Gray)
+                            }
                         }
                     }
                 }

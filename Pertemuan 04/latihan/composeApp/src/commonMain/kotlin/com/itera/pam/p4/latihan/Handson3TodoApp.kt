@@ -3,12 +3,14 @@ package com.itera.pam.p4.latihan
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Button
+import androidx.compose.material3.Card
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
@@ -82,7 +84,7 @@ class TodoViewModel : ViewModel() {
 fun Handson3Screen(viewModel: TodoViewModel = viewModel { TodoViewModel() }) {
     val uiState by viewModel.uiState.collectAsState()
 
-    Column(modifier = Modifier.padding(16.dp)) {
+    Column(modifier = Modifier.fillMaxSize().padding(16.dp)) {
         Text("Latihan 3: Todo App dengan ViewModel")
         Spacer(modifier = Modifier.height(8.dp))
 
@@ -98,17 +100,19 @@ fun Handson3Screen(viewModel: TodoViewModel = viewModel { TodoViewModel() }) {
         }
         Spacer(modifier = Modifier.height(8.dp))
 
-        LazyColumn(modifier = Modifier.fillMaxWidth().height(300.dp)) {
+        LazyColumn(modifier = Modifier.fillMaxWidth().weight(1f)) {
             items(uiState.todos, key = { it.id }) { todo ->
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp)
-                ) {
-                    Checkbox(
-                        checked = todo.done,
-                        onCheckedChange = { viewModel.toggleTodo(todo.id) }
-                    )
-                    Text(todo.text)
+                Card(modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp)) {
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        modifier = Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 4.dp)
+                    ) {
+                        Checkbox(
+                            checked = todo.done,
+                            onCheckedChange = { viewModel.toggleTodo(todo.id) }
+                        )
+                        Text(todo.text)
+                    }
                 }
             }
         }
