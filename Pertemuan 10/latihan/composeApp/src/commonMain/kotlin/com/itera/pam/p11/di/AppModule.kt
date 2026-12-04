@@ -4,6 +4,8 @@ import com.itera.pam.p11.ClockProvider
 import com.itera.pam.p11.Counter
 import com.itera.pam.p11.RealClockProvider
 import com.itera.pam.p11.SessionLogger
+import com.itera.pam.p11.ai.AsistenAgendaUkm
+import com.itera.pam.p11.ai.AsistenAgendaUkmPalsu
 import org.koin.dsl.module
 
 // Modul Koin yang menyusun DI graph aplikasi ini. Lihat Hands-on 3
@@ -12,4 +14,5 @@ val appModule = module {
     single { Counter() }
     single<ClockProvider> { RealClockProvider() }
     single { SessionLogger(get()) }
+    single<AsistenAgendaUkm> { AsistenAgendaUkmPalsu() }
 }
