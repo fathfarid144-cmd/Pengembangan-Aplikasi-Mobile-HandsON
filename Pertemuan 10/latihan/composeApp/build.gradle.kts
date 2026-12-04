@@ -7,6 +7,7 @@ plugins {
     alias(libs.plugins.androidApplication)
     alias(libs.plugins.composeMultiplatform)
     alias(libs.plugins.composeCompiler)
+    jacoco
 }
 
 kotlin {
@@ -48,6 +49,8 @@ kotlin {
             implementation(libs.androidx.lifecycle.runtime.compose)
             implementation(libs.kotlinx.coroutines.core)
             implementation(libs.koin.core)
+            implementation(libs.koin.compose)
+            implementation(libs.koin.compose.viewmodel)
         }
         desktopMain.dependencies {
             implementation(compose.desktop.currentOs)
@@ -57,6 +60,11 @@ kotlin {
             implementation(kotlin("test"))
             implementation(libs.kotlinx.coroutines.test)
             implementation(libs.koin.test)
+            implementation(libs.compose.ui.test)
+        }
+        val desktopTest by getting
+        desktopTest.dependencies {
+            implementation(compose.desktop.currentOs)
         }
     }
 }
@@ -101,4 +109,27 @@ compose.desktop {
             packageVersion = "1.0.0"
         }
     }
+}
+
+tasks.register<JacocoReport>("jacocoTestReport") {
+    dependsOn("desktopTest")
+    reports {
+        xml.required.set(true)
+        html.required.set(true)
+    }
+    val mainClasses = fileTree(layout.buildDirectory.dir("classes/kotlin/desktop/main")) {
+        exclude(
+            "**/ComposableSingletons*",
+            "**/*\$*",
+            "**/generated/**",
+            "**/R.class",
+            "**/R\$*.class",
+            "**/BuildConfig.*",
+        )
+    }
+    classDirectories.setFrom(mainClasses)
+    sourceDirectories.setFrom(
+        files("src/commonMain/kotlin", "src/desktopMain/kotlin")
+    )
+    executionData.setFrom(layout.buildDirectory.file("jacoco/desktopTest.exec"))
 }
