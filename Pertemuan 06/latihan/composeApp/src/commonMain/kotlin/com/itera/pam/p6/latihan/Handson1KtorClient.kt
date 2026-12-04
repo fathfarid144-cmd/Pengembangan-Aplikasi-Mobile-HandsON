@@ -7,6 +7,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import io.ktor.client.HttpClient
+import io.ktor.client.plugins.HttpTimeout
 import io.ktor.client.plugins.contentnegotiation.ContentNegotiation
 import io.ktor.client.request.get
 import io.ktor.client.call.body
@@ -30,6 +31,10 @@ val client: HttpClient = HttpClient {
     install(ContentNegotiation) {
         json(Json { ignoreUnknownKeys = true })
     }
+    install(HttpTimeout) {
+        requestTimeoutMillis = 10_000
+    }
+    expectSuccess = true
 }
 
 suspend fun fetchUsers(): List<RemoteUser> {
