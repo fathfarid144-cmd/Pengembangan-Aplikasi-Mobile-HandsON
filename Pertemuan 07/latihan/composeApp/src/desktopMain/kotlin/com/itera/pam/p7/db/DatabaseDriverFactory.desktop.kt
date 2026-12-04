@@ -2,15 +2,17 @@ package com.itera.pam.p7.db
 
 import app.cash.sqldelight.db.SqlDriver
 import app.cash.sqldelight.driver.jdbc.sqlite.JdbcSqliteDriver
+import java.io.File
+import java.util.Properties
 
 actual class DatabaseDriverFactory {
     actual fun createDriver(): SqlDriver {
-        // Driver JDBC SQLite tidak otomatis membuat tabel — kita harus
-        // memanggil AppDatabase.Schema.create(driver) secara manual sekali
-        // sebelum digunakan (berbeda dari AndroidSqliteDriver/NativeSqliteDriver
-        // yang sudah menangani ini secara otomatis lewat parameter `schema`).
-        val driver: SqlDriver = JdbcSqliteDriver(JdbcSqliteDriver.IN_MEMORY)
-        AppDatabase.Schema.create(driver)
-        return driver
+        // Tantangan Modul 7: driver desktop memakai berkas agar data bertahan lintas restart
+        val dbFile = File(System.getProperty("java.io.tmpdir"), "laporkampus_p7.db")
+        return JdbcSqliteDriver(
+            url = "jdbc:sqlite:${dbFile.absolutePath}",
+            properties = Properties(),
+            schema = AppDatabase.Schema
+        )
     }
 }

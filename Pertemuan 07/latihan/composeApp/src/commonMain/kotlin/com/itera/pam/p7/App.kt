@@ -4,6 +4,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.List
 import androidx.compose.material.icons.filled.Build
 import androidx.compose.material.icons.filled.Settings
+import androidx.compose.material.icons.filled.Star
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -14,11 +15,13 @@ import com.itera.pam.p7.latihan.Handson1Screen
 import com.itera.pam.p7.latihan.Handson2Screen
 import com.itera.pam.p7.latihan.Handson3Screen
 import com.itera.pam.p7.ui.LaporKampusMenuList
+import com.itera.pam.p7.ui.LaporKampusP7Screen
 import com.itera.pam.p7.ui.LaporKampusScreenShell
 import com.itera.pam.p7.ui.MenuItemData
 
 private enum class Screen(val title: String, val subtitle: String) {
     Menu("LaporKampus • P7", "Penyimpanan Lokal & Offline-First"),
+    LaporKampusOffline("LaporKampus • Offline-First", "Laporan.sq, Draf.sq & SumberLaporanOffline"),
     Latihan1("Latihan 1 • Preferensi", "Key-Value persisten di SQLDelight"),
     Latihan2("Latihan 2 • Repository", "CatatanRepository & Flow"),
     Latihan3("Latihan 3 • Offline Notes", "Tambah, Tampil & Hapus Catatan"),
@@ -37,13 +40,15 @@ fun App(database: AppDatabase) {
         when (screen) {
             Screen.Menu -> LaporKampusMenuList(
                 moduleTitle = "Pertemuan 7: Offline-First",
-                moduleSubtitle = "Preferensi key-value persisten dan database lokal SQLDelight untuk LaporKampus.",
+                moduleSubtitle = "SQLDelight Laporan.sq & Draf.sq, driver berkas Desktop/Android, SumberLaporanOffline & draf otomatis.",
                 items = listOf(
+                    MenuItemData("APLIKASI UTAMA", "LaporKampus — Offline-First & Draf", "Daftar dari SQLDelight, simulasi offline & draf otomatis", Icons.Default.Star) { screen = Screen.LaporKampusOffline },
                     MenuItemData("HANDS-ON 1", "Preferensi Sederhana", "Hitung jumlah aplikasi dibuka lintas restart", Icons.Default.Settings) { screen = Screen.Latihan1 },
                     MenuItemData("HANDS-ON 2", "SQLDelight Repository", "Query reaktif dengan asFlow & mapToList", Icons.Default.Build) { screen = Screen.Latihan2 },
                     MenuItemData("HANDS-ON 3", "Offline Notes UI", "CRUD catatan lokal dengan LazyColumn", Icons.AutoMirrored.Filled.List) { screen = Screen.Latihan3 },
                 )
             )
+            Screen.LaporKampusOffline -> LaporKampusP7Screen(database)
             Screen.Latihan1 -> Handson1Screen(database)
             Screen.Latihan2 -> Handson2Screen(database)
             Screen.Latihan3 -> Handson3Screen(database)
