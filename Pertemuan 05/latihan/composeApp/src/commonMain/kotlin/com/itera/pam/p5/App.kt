@@ -4,6 +4,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.Send
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Menu
+import androidx.compose.material.icons.filled.Star
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -13,13 +14,15 @@ import com.itera.pam.p5.latihan.Handson1Screen
 import com.itera.pam.p5.latihan.Handson2Screen
 import com.itera.pam.p5.latihan.Handson3Screen
 import com.itera.pam.p5.ui.LaporKampusMenuList
+import com.itera.pam.p5.ui.LaporKampusNavApp
 import com.itera.pam.p5.ui.LaporKampusScreenShell
 import com.itera.pam.p5.ui.MenuItemData
 
 private enum class Screen(val title: String, val subtitle: String) {
     Menu("LaporKampus • P5", "Navigasi Antar Layar"),
+    LaporKampus5Layar("LaporKampus • 5 Layar", "NavHost, Type-Safe Rute & 3 Tab"),
     Latihan1("Latihan 1 • NavHost Dasar", "Pindah Home <-> Detail"),
-    Latihan2("Latihan 2 • Passing Data", "Kirim argumen route itemId"),
+    Latihan2("Latihan 2 • Passing Data", "Rute bertipe dengan toRoute"),
     Latihan3("Latihan 3 • Bottom Nav", "NavigationBar & saveState"),
 }
 
@@ -36,13 +39,15 @@ fun App() {
         when (screen) {
             Screen.Menu -> LaporKampusMenuList(
                 moduleTitle = "Pertemuan 5: Navigasi Layar",
-                moduleSubtitle = "NavHost, NavController, passing argumen antar layar, dan Bottom Navigation.",
+                moduleSubtitle = "NavHost, 5 rute bertipe @Serializable, DetailViewModel, dan menu bawah tanpa menumpuk back stack.",
                 items = listOf(
+                    MenuItemData("APLIKASI UTAMA", "LaporKampus — 5 Layar Navigasi", "Beranda, Detail(id), Form, Asisten & Profil (Modul 5)", Icons.Default.Star) { screen = Screen.LaporKampus5Layar },
                     MenuItemData("HANDS-ON 1", "NavHost & NavController Dasar", "Berpindah antar rute Home dan Detail", Icons.Default.Home) { screen = Screen.Latihan1 },
-                    MenuItemData("HANDS-ON 2", "Passing Data via Arguments", "Mengirim itemId melalui route parameter", Icons.AutoMirrored.Filled.Send) { screen = Screen.Latihan2 },
+                    MenuItemData("HANDS-ON 2", "Passing Data (Type-Safe toRoute)", "Tantangan rute bertipe DetailItemRoute(itemId)", Icons.AutoMirrored.Filled.Send) { screen = Screen.Latihan2 },
                     MenuItemData("HANDS-ON 3", "Bottom Navigation Bar", "3 tab dengan popUpTo, launchSingleTop & restoreState", Icons.Default.Menu) { screen = Screen.Latihan3 },
                 )
             )
+            Screen.LaporKampus5Layar -> LaporKampusNavApp()
             Screen.Latihan1 -> Handson1Screen()
             Screen.Latihan2 -> Handson2Screen()
             Screen.Latihan3 -> Handson3Screen()
